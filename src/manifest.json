@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Appinit",
+  "version": "1.0.0",
+  "homepage_url": "https://github.com/koinonic/appinit",
+  "description": "Turn YouTube or any website into an app on your home screen, without the browser bars.",
+  "icons": {
+    "48": "icons/appinit.svg",
+    "96": "icons/appinit.svg",
+    "128": "icons/appinit.svg"
+  },
+  "action": {
+    "default_title": "Appinit",
+    "default_icon": "icons/appinit.svg",
+    "default_popup": "popup/popup.html"
+  },
+  "incognito": "not_allowed",
+  "background": {
+    "scripts": ["lib/common.js", "lib/tile.js", "lib/icons.js", "background.js"]
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "webRequest",
+    "webRequestBlocking",
+    "webRequestFilterResponse"
+  ],
+  "optional_host_permissions": ["https://*/*"],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{7c0e4a52-9d1b-4e8a-b6f3-2a5c8d917e40}",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
+    }
+  }
+}

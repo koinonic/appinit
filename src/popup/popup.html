@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Turn a website into an app on your home screen.">
+  <title>Appinit</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <a id="help" class="help" href="https://github.com/koinonic/appinit/tree/main#contents" target="_blank" rel="noreferrer" aria-label="Help">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9.5"/>
+      <path d="M9.4 9.3a2.7 2.7 0 1 1 3.9 2.6c-.9.4-1.3 1-1.3 1.9v.3"/>
+      <path d="M12 17.2h.01"/>
+    </svg>
+  </a>
+
+  <main>
+    <p id="status" class="visually-hidden" role="status"></p>
+
+    <form id="form" hidden>
+      <h2 id="form-title" tabindex="-1"></h2>
+      <p id="form-address" class="address"></p>
+
+      <div class="identity">
+        <span id="preview-art" class="art"><img id="preview-image" alt="" src="../icons/appinit.svg"></span>
+        <div>
+          <label for="name">Name</label>
+          <input id="name" type="text" maxlength="30" required autocomplete="off">
+        </div>
+      </div>
+      <p id="icon-note" class="address" hidden>The icon will come from the new website.</p>
+      <div class="icon-actions">
+        <button id="picture" type="button" class="link">Use my own picture</button>
+        <button id="picture-reset" type="button" class="link" hidden>Use the site’s icon</button>
+      </div>
+
+      <label class="row" for="color">
+        <span>Status bar color</span>
+        <input id="color" type="color" value="#000000">
+      </label>
+
+      <label class="row" for="fullscreen">
+        <span>Full screen<small>Also hides the clock and battery</small></span>
+        <input id="fullscreen" type="checkbox">
+      </label>
+
+      <details id="advanced">
+        <summary>Advanced</summary>
+        <label for="url">Address it opens</label>
+        <input id="url" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <label class="row" for="desktop">
+          <span>Desktop site<small>Shows the computer version</small></span>
+          <input id="desktop" type="checkbox">
+        </label>
+      </details>
+
+      <button id="submit" type="submit" class="btn primary wide"></button>
+      <p id="form-hint" class="hint"></p>
+      <button id="cancel" type="button" class="btn wide" hidden>Cancel</button>
+    </form>
+
+    <section id="cropper" aria-labelledby="crop-title" hidden>
+      <h2 id="crop-title" tabindex="-1">Your picture</h2>
+      <p id="crop-help" class="address"></p>
+      <input id="file" type="file" accept="image/*" class="visually-hidden" tabindex="-1" aria-hidden="true">
+
+      <div id="crop-area" hidden>
+        <div class="stage">
+          <canvas id="crop-canvas" width="800" height="800" tabindex="0"
+            aria-label="Your picture. Drag to move it. Pinch, or use the zoom slider, to make it bigger or smaller. Arrow keys and plus or minus also work."></canvas>
+          <span aria-hidden="true"></span>
+        </div>
+        <label for="zoom">Zoom</label>
+        <input id="zoom" type="range" min="0" max="1000" step="1">
+        <button id="use-picture" type="button" class="btn primary wide">Use this picture</button>
+      </div>
+
+      <button id="choose" type="button" class="btn wide"></button>
+      <button id="crop-cancel" type="button" class="btn wide">Cancel</button>
+    </section>
+
+    <section id="current" hidden>
+      <h2 id="current-title"></h2>
+      <p id="current-text" class="address">This site is set up as an app.</p>
+      <button id="steps" type="button" class="btn primary wide">Show me how to add it</button>
+    </section>
+
+    <p id="empty" class="note" hidden>
+      This page can’t be turned into an app. Open a website (for example youtube.com), then open Appinit again.
+    </p>
+
+    <section id="apps" aria-labelledby="apps-title" hidden>
+      <h2 id="apps-title">My apps</h2>
+      <ul id="list"></ul>
+    </section>
+  </main>
+
+  <script src="../lib/common.js"></script>
+  <script src="../lib/tile.js"></script>
+  <script src="cropper.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "appinit",
+  "version": "1.0.0",
+  "description": "Firefox for Android extension that turns websites into home screen apps.",
+  "license": "GPL-3.0-only",
+  "private": true,
+  "scripts": {
+    "lint": "web-ext lint --source-dir=src --warnings-as-errors",
+    "build": "web-ext build --source-dir=src --artifacts-dir=dist --overwrite-dest --filename={name}-{version}.xpi",
+    "start:android": "web-ext run --source-dir=src --target=firefox-android --firefox-apk=org.mozilla.firefox",
+    "test": "python3 test/e2e.py"
+  },
+  "devDependencies": {
+    "web-ext": "10.10.0"
+  }
+}
